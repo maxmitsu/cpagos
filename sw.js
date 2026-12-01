@@ -1,11 +1,13 @@
-const CACHE = 'casapagos-v6';
+const CACHE = 'casapagos-v8';
 
 const APP_SHELL = [
   '/cpagos/',
   '/cpagos/index.html',
   '/cpagos/manifest.json',
   '/cpagos/icon-192.png',
-  '/cpagos/icon-512.png'
+  '/cpagos/icon-512.png',
+  '/cpagos/apple-touch-icon.png',
+  '/cpagos/favicon.svg'
 ];
 
 self.addEventListener('install', event => {
