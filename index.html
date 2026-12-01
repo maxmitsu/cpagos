@@ -2,6 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com; connect-src 'self' https://www.googleapis.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; img-src 'self' data: blob: https:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>CasaPagos</title>
 <link rel="manifest" href="manifest.json">
@@ -12,7 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="CasaPagos">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" integrity="sha512-qZvrmS2ekKPF2mSznTQsxqPgnpkI4DNTlrdUmTzrDgektczlKNRRhy5X5AAOnx5S09ydFYWWNSfcEqDTTHgtNA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
 :root{
@@ -164,6 +166,17 @@ h2{font-size:1rem;font-weight:700;letter-spacing:-.2px}
 
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:.86rem;z-index:300;transition:transform .25s;max-width:90vw;text-align:center}
 .toast:empty{display:none}
+body.locked main,body.locked #syncPill,body.locked .btn-add{display:none}
+.gate{display:none;position:fixed;inset:0;z-index:200;background:linear-gradient(135deg,#0b1220 0%,#132a3a 60%,#0f5a45 100%);align-items:center;justify-content:center;padding:20px}
+body.locked .gate{display:flex}
+.gate-card{background:#fff;border-radius:24px;max-width:400px;width:100%;padding:30px 26px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.gate-card .logo2{font-size:1.6rem;font-weight:800;letter-spacing:-.5px}
+.gate-card .logo2 span{color:var(--brand)}
+.gate-card p{color:var(--ink2);font-size:.92rem;line-height:1.5;margin:12px 0 22px}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:#fff;border:1.5px solid #dadce0;border-radius:12px;padding:13px;font-weight:700;font-size:.95rem;color:#1f1f1f}
+.gbtn:hover{background:#f8fafc}
+.gate-note{font-size:.74rem;color:var(--ink3);margin-top:16px;line-height:1.45}
+.gate-note a{color:var(--ink3)}
 .toast.show{transform:translate(-50%,0)}
 
 @media(max-width:760px){
@@ -180,7 +193,16 @@ h2{font-size:1rem;font-weight:700;letter-spacing:-.2px}
 }
 </style>
 </head>
-<body>
+<body class="locked">
+<div class="gate" id="gate">
+  <div class="gate-card">
+    <div style="font-size:2.4rem">🏠</div>
+    <div class="logo2">Casa<span>Pagos</span></div>
+    <p id="gateMsg">Inicia sesión con tu cuenta de Google para ver y registrar tus pagos. Tus datos se guardan en tu Google Drive.</p>
+    <button class="gbtn" onclick="gConnect()"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span id="gateBtnTxt">Iniciar sesión con Google</span></button>
+    <div class="gate-note">🔒 La app no guarda tu contraseña. Solo puede ver los archivos que ella misma creó en tu Drive.<br><a href="privacy.html">Política de privacidad</a></div>
+  </div>
+</div>
 
 <header>
   <div class="hwrap">
@@ -276,6 +298,7 @@ h2{font-size:1rem;font-weight:700;letter-spacing:-.2px}
       <input type="file" id="fFile" accept="image/*,application/pdf" onchange="onFile(this)">
       <div class="hint" id="fileHint">Si tienes sesión de Google, el archivo se sube solo a Drive (carpeta "CasaPagos Adjuntos").</div>
     </div>
+    <label style="display:flex;gap:8px;align-items:flex-start;font-size:.8rem;color:var(--ink2);margin:-6px 0 14px;cursor:pointer"><input type="checkbox" id="fPublic" style="margin-top:2px"> <span>Cualquiera con el link puede ver la evidencia (para enviarla al vendedor). Si no lo marcas, solo tú la puedes abrir.</span></label>
     <div class="fg"><label>Link de evidencia</label><input type="url" id="fLink" placeholder="https://drive.google.com/file/d/..."></div>
     <div class="mf"><button class="btn s" onclick="closeM('payModal')">Cancelar</button><button class="btn p" id="saveBtn" onclick="savePay()">Guardar pago</button></div>
   </div>
@@ -356,16 +379,47 @@ const $=id=>document.getElementById(id);
 
 function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2800);}
 
+// ───────── LIMPIEZA DE DATOS (evita código malicioso en respaldos) ─────────
+function safeUrl(u){
+  u=String(u||'').trim(); if(!u) return '';
+  try{const x=new URL(u);return x.protocol==='https:'?x.href:'';}catch{return '';}
+}
+function safeDataUrl(u){return /^data:(image\/(png|jpe?g|gif|webp)|application\/pdf);base64,[A-Za-z0-9+/=]+$/.test(u||'')?u:null;}
+const METHODS=['ATH Móvil','Efectivo','Transferencia','Cheque','Money Order','Zelle','Otro'];
+function cleanPayment(p,i){
+  p=p&&typeof p==='object'?p:{};
+  const id=String(p.id??'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,40)||('x'+Date.now()+i);
+  const amount=Math.round((parseFloat(p.amount)||0)*100)/100;
+  const date=/^\d{4}-\d{2}-\d{2}$/.test(p.date)?p.date:todayISO();
+  return {id,num:Math.max(0,parseInt(p.num)||0),created:typeof p.created==='string'?p.created.slice(0,40):'',
+    amount,date,note:String(p.note??'').slice(0,300),status:p.status==='pending'?'pending':'paid',
+    method:METHODS.includes(p.method)?p.method:'Otro',
+    ...(CATS[p.category]?{category:p.category}:{}),
+    evidence:safeDataUrl(p.evidence),evidenceName:p.evidenceName?String(p.evidenceName).slice(0,120):null,
+    evidenceLink:safeUrl(p.evidenceLink)||null};
+}
+function cleanProperty(o){
+  o=o&&typeof o==='object'?o:{};
+  const s=(v,n=200)=>String(v??'').slice(0,n);
+  return {name:s(o.name),price:+o.price||0,monthly:+o.monthly||0,seller:s(o.seller),buyer:s(o.buyer),
+    sellerEmail:/^[^\s@<>"']+@[^\s@<>"']+$/.test(o.sellerEmail||'')?o.sellerEmail:'',notes:s(o.notes,1000)};
+}
+function cleanData(d){
+  const seen=new Set();
+  const pays=(Array.isArray(d?.payments)?d.payments:[]).map(cleanPayment).filter(p=>!seen.has(p.id)&&seen.add(p.id));
+  return {property:cleanProperty(d?.property),payments:pays};
+}
+function applyData(d,stamp){const c=cleanData(d);property=c.property;payments=c.payments;savedAt=stamp||savedAt;}
+
 // ───────── GUARDADO LOCAL (caché siempre activa) ─────────
 function loadLocal(){
   try{
     const p=localStorage.getItem('cp_prop'), y=localStorage.getItem('cp_pays');
     if(y && JSON.parse(y).length){
-      property=JSON.parse(p||'{}'); payments=JSON.parse(y);
-      savedAt=localStorage.getItem('cp_saved_at')||null; return;
+      applyData({property:JSON.parse(p||'{}'),payments:JSON.parse(y)},localStorage.getItem('cp_saved_at')||null); return;
     }
   }catch(e){}
-  property=SEED.property||{}; payments=SEED.payments||[]; savedAt=SEED.savedAt||null;
+  applyData(SEED,SEED.savedAt||null);
 }
 function cacheLocal(){
   try{
@@ -487,10 +541,10 @@ function renderList(){
 }
 function itemHTML(p){
   const c=CATS[catOf(p)];
-  return `<div class="it" onclick="openReceipt('${p.id}')">
+  return `<div class="it" onclick="openReceipt('${esc(p.id)}')">
     <div class="ic" style="background:${c.bg}">${c.icon}</div>
     <div class="mid"><div class="t">${esc(p.note||c.label)}</div>
-      <div class="m">${fdate(p.date)} · ${esc(p.method||'')} · #${String(p.num||0).padStart(4,'0')}${p.evidenceLink?' · 📎':''}</div></div>
+      <div class="m">${fdate(p.date)} · ${esc(p.method||'')} · #${String(+p.num||0).padStart(4,'0')}${p.evidenceLink?' · 📎':''}</div></div>
     <div><div class="amt num">${money(p.amount)}</div>
       ${p.status==='pending'?'<span class="tag" style="background:#fff7ed;color:#c2410c">Pendiente</span>':`<span class="tag" style="background:${c.bg};color:${c.color}">${c.short}</span>`}</div>
   </div>`;
@@ -516,7 +570,7 @@ function openPay(id){
   $('fStatus').value=p?p.status:'paid';
   $('fNote').value=p?(p.note||''):'Pago Casa';
   $('fLink').value=p?(p.evidenceLink||''):'';
-  $('fFile').value='';
+  $('fFile').value=''; $('fPublic').checked=localStorage.getItem('cp_share_public')==='1';
   $('fileHint').textContent=g.token?'El archivo se sube solo a tu Drive (carpeta "CasaPagos Adjuntos") y se crea el link.':'Inicia sesión con Google para subir el archivo automáticamente, o pega el link abajo.';
   pickedCat=p?catOf(p):'casa'; renderCatPick();
   openM('payModal');
@@ -526,7 +580,8 @@ async function onFile(inp){
   if(!g.token){toast('Inicia sesión con Google para subir el archivo, o pega el link.');return;}
   uploading=true; $('saveBtn').textContent='Subiendo archivo…'; $('saveBtn').disabled=true;
   try{
-    const r=await uploadEvidence(f); $('fLink').value=r.viewLink; inp.dataset.name=f.name;
+    const pub=$('fPublic').checked; try{localStorage.setItem('cp_share_public',pub?'1':'0');}catch{}
+    const r=await uploadEvidence(f,pub); $('fLink').value=r.viewLink; inp.dataset.name=f.name;
     toast('✓ Evidencia subida a Drive');
   }catch(e){toast('No se pudo subir: '+e.message);}
   uploading=false; $('saveBtn').textContent='Guardar pago'; $('saveBtn').disabled=false;
@@ -537,7 +592,8 @@ function savePay(){
   if(!(amount>0)) return toast('Escribe un monto válido');
   if(!date) return toast('Escoge la fecha');
   const f=$('fFile');
-  const data={amount,date,method:$('fMethod').value,status:$('fStatus').value,note:$('fNote').value.trim(),category:pickedCat,evidenceLink:$('fLink').value.trim()};
+  const link=$('fLink').value.trim(); if(link&&!safeUrl(link)) return toast('El link debe empezar con https://');
+  const data={amount,date,method:$('fMethod').value,status:$('fStatus').value,note:$('fNote').value.trim().slice(0,300),category:pickedCat,evidenceLink:safeUrl(link)||null};
   if(f.dataset.name) data.evidenceName=f.dataset.name;
   if(editingId){
     const p=payments.find(x=>x.id===editingId); Object.assign(p,data);
@@ -580,8 +636,8 @@ function openReceipt(id){
       <div class="rr"><span>Recibido por</span><span>${esc(property.seller||'')}</span></div>
       ${p.status!=='pending'?`<div class="rr"><span>Balance después de este pago</span><span>${money(balanceAfter(p))}</span></div>`:''}
     </div></div>
-    ${!p.evidenceLink&&p.evidence?`<a class="ev-link" href="${esc(p.evidence)}" download="${esc(p.evidenceName||'evidencia')}">📎 Abrir evidencia guardada</a>`:''}
-    ${p.evidenceLink?`<a class="ev-link" href="${esc(p.evidenceLink)}" target="_blank" rel="noopener">🔗 Ver evidencia${p.evidenceName?' · '+esc(p.evidenceName):''}</a>`:''}`;
+    ${!p.evidenceLink&&p.evidence?`<a class="ev-link" href="${esc(safeDataUrl(p.evidence)||'#')}" download="${esc(p.evidenceName||'evidencia')}">📎 Abrir evidencia guardada</a>`:''}
+    ${p.evidenceLink?`<a class="ev-link" href="${esc(safeUrl(p.evidenceLink))}" target="_blank" rel="noopener noreferrer">🔗 Ver evidencia${p.evidenceName?' · '+esc(p.evidenceName):''}</a>`:''}`;
   openM('rcModal');
 }
 function editCurrent(){closeM('rcModal');openPay(currentId);}
@@ -613,7 +669,7 @@ function downloadPDF(){
     ['Propiedad',property.name||''],['Pagado por',property.buyer||''],['Recibido por',property.seller||''],
     ...(p.status!=='pending'?[['Balance restante',money(balanceAfter(p))]]:[])];
   let y=56; rows.forEach(([a,b])=>{doc.setTextColor(120);doc.text(a,14,y);doc.setTextColor(20);doc.text(String(b),134,y,{align:'right',maxWidth:80});doc.setDrawColor(225);doc.line(14,y+3,134,y+3);y+=10;});
-  if(p.evidenceLink){doc.setTextColor(37,99,235);doc.setFontSize(9);doc.textWithLink('Ver evidencia',14,y+4,{url:p.evidenceLink});}
+  if(p.evidenceLink){doc.setTextColor(37,99,235);doc.setFontSize(9);const u=safeUrl(p.evidenceLink); if(u) doc.textWithLink('Ver evidencia',14,y+4,{url:u});}
   doc.setTextColor(150);doc.setFontSize(8);doc.text('Generado con CasaPagos · '+new Date().toLocaleString('es-PR'),74,200,{align:'center'});
   doc.save(`Recibo-${String(p.num).padStart(4,'0')}-${p.date}.pdf`);
 }
@@ -643,7 +699,7 @@ function importFile(inp){
       }
       if(!Array.isArray(d.payments)) throw new Error('Formato no válido');
       if(!confirm(`Cargar ${d.payments.length} pagos de "${f.name}"? Esto reemplaza los datos actuales.`)) return;
-      property=d.property||{}; payments=d.payments; commit(); toast('✓ Respaldo cargado');
+      applyData(d); commit(); toast('✓ Respaldo cargado');
     }catch(e){toast('Error: '+e.message);}
     inp.value='';
   };
@@ -678,12 +734,12 @@ async function ensureFolder(){
   if(r?.files?.length) return r.files[0].id;
   return (await dreq('https://www.googleapis.com/drive/v3/files?fields=id',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:FOLDER_NAME,mimeType:'application/vnd.google-apps.folder'})})).id;
 }
-async function uploadEvidence(file){
+async function uploadEvidence(file,makePublic){
   const folder=await ensureFolder(); const form=new FormData();
   form.append('metadata',new Blob([JSON.stringify({name:file.name,parents:[folder]})],{type:'application/json'}));
   form.append('file',file);
   const d=await dreq('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,webViewLink',{method:'POST',body:form});
-  await dreq(`https://www.googleapis.com/drive/v3/files/${d.id}/permissions`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({role:'reader',type:'anyone'})});
+  if(makePublic) await dreq(`https://www.googleapis.com/drive/v3/files/${d.id}/permissions`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({role:'reader',type:'anyone'})});
   return {id:d.id,viewLink:d.webViewLink||`https://drive.google.com/file/d/${d.id}/view`};
 }
 
@@ -696,7 +752,7 @@ async function driveLoad(){
       const c=await dRead(f.id);
       const rT=Date.parse(c?.savedAt||0)||0, lT=Date.parse(savedAt||0)||0;
       if(c?.payments?.length && rT>=lT){
-        property=c.property||{}; payments=c.payments; savedAt=c.savedAt||savedAt; cacheLocal(); render();
+        applyData(c,c.savedAt||savedAt); cacheLocal(); render();
         toast('✓ Datos cargados desde Google Drive');
       }else if(payments.length){
         await driveSave(true); toast('✓ Cambios locales subidos a Drive');
@@ -706,6 +762,7 @@ async function driveLoad(){
       toast('✓ Respaldo creado en Google Drive');
     }
     g.lastSync=new Date(); setState('ok'); startPoll();
+    if(!property.name && !payments.length) setTimeout(openProp,400);
   }catch(e){
     if(e.status===401) return authExpired();
     setState('error'); toast('Error con Drive: '+e.message);
@@ -729,13 +786,16 @@ function startPoll(){
       if(m.modifiedTime&&m.modifiedTime!==g.remoteMod){
         const c=await dRead(g.fileId); g.remoteMod=m.modifiedTime;
         if(c?.payments && (Date.parse(c.savedAt||0)||0)>(Date.parse(savedAt||0)||0)){
-          property=c.property||{}; payments=c.payments; savedAt=c.savedAt; cacheLocal(); render(); toast('☁️ Actualizado desde otro equipo');
+          applyData(c,c.savedAt); cacheLocal(); render(); toast('☁️ Actualizado desde otro equipo');
         }
       }
     }catch(e){if(e.status===401)authExpired();}
   },45000);
 }
-function authExpired(){g.token=null;clearInterval(g.pollT);setState('expired');}
+function authExpired(){g.token=null;clearInterval(g.pollT);setState('expired');lock('Tu sesión de Google venció. Tus cambios están guardados en este equipo; vuelve a entrar para subirlos a Drive.','Volver a entrar');}
+function lock(msg,btn){document.body.classList.add('locked');document.querySelectorAll('.mbg.open').forEach(m=>m.classList.remove('open'));if(msg)$('gateMsg').textContent=msg;if(btn)$('gateBtnTxt').textContent=btn;}
+function unlock(){document.body.classList.remove('locked');}
+function clearLocal(){['cp_prop','cp_pays','cp_saved_at','cp_owner','cp_local_backup'].forEach(k=>{try{localStorage.removeItem(k);}catch{}});}
 async function manualSync(){
   if(!g.token) return gConnect();
   await driveSave(); if(g.state==='ok') toast('✓ Sincronizado con Drive');
@@ -750,8 +810,15 @@ function initGIS(){
         if(resp.error){toast('⚠ '+({popup_blocked_by_browser:'Permite ventanas emergentes',access_denied:'Acceso denegado'}[resp.error]||resp.error));return;}
         g.token=resp.access_token;
         try{const u=await fetch('https://www.googleapis.com/oauth2/v3/userinfo',{headers:{Authorization:'Bearer '+g.token}});g.user=u.ok?await u.json():null;}catch{g.user=null;}
-        try{localStorage.setItem('cp_google_used','1');}catch{}
-        await driveLoad();
+        try{
+          localStorage.setItem('cp_google_used','1');
+          const owner=localStorage.getItem('cp_owner'), email=g.user?.email||'';
+          if(owner && email && owner!==email){ // otra cuenta: no mezclar datos
+            clearLocal(); applyData({property:{},payments:[]},null); render();
+          }
+          if(email) localStorage.setItem('cp_owner',email);
+        }catch{}
+        unlock(); await driveLoad();
       }});
     }else if(n>40){clearInterval(t);}
   },250);
@@ -769,12 +836,13 @@ function gConnect(){
   g.client.requestAccessToken({prompt:''});
 }
 function gDisconnect(){
-  if(!confirm('¿Cerrar sesión de Google en este equipo? Tus datos siguen en Drive.')) return;
+  if(g.state==='saving'||g.state==='error'){ if(!confirm('Hay cambios que no se han subido a Drive. Si cierras sesión se pierden. ¿Cerrar de todas formas?')) return; }
+  else if(!confirm('¿Cerrar sesión de Google en este equipo? Tus datos siguen en Drive.')) return;
   if(g.token) google.accounts.oauth2.revoke(g.token,()=>{});
   clearInterval(g.pollT); clearTimeout(g.saveT);
   Object.assign(g,{token:null,fileId:null,remoteMod:null,user:null});
-  try{localStorage.removeItem('cp_google_used');}catch{}
-  setState('off'); toast('Sesión cerrada');
+  clearLocal(); applyData({property:{},payments:[]},null); render();
+  setState('off'); lock('Sesión cerrada. Los datos de este equipo se borraron; siguen seguros en tu Google Drive.','Iniciar sesión con Google');
 }
 function syncPillClick(){ if(!g.token) gConnect(); else manualSync(); }
 function setState(s){g.state=s;updateSyncUI();}
@@ -798,7 +866,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 
 // ───────── INICIO ─────────
 loadLocal(); render(); updateSyncUI(); initGIS();
-if(!property.name && !payments.length && !localStorage.getItem('cp_google_used')) setTimeout(openProp,400);
+
 
 // ───────── PWA ─────────
 if('serviceWorker' in navigator){
