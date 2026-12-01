@@ -7,13 +7,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>CasaPagos</title>
 <link rel="manifest" href="manifest.json">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2">
 <meta name="theme-color" content="#0b1220">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="CasaPagos">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" integrity="sha512-qZvrmS2ekKPF2mSznTQsxqPgnpkI4DNTlrdUmTzrDgektczlKNRRhy5X5AAOnx5S09ydFYWWNSfcEqDTTHgtNA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -70,6 +70,14 @@ h2{font-size:1rem;font-weight:700;letter-spacing:-.2px}
 .hs{background:rgba(255,255,255,.07);border-radius:12px;padding:10px 12px}
 .hs .l{font-size:.68rem;color:#a7b4c6;text-transform:uppercase;letter-spacing:.8px;font-weight:600}
 .hs .v{font-size:1.05rem;font-weight:700;margin-top:3px}
+.strip{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.sc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow);display:flex;gap:12px;align-items:center}
+.sc .ico{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.25rem;flex-shrink:0}
+.sc .k{font-size:.7rem;font-weight:700;color:var(--ink3);text-transform:uppercase;letter-spacing:.7px}
+.sc .v{font-weight:800;font-size:1.02rem;margin-top:1px}
+.sc .d{font-size:.76rem;color:var(--ink2);margin-top:1px}
+.cbar{height:6px;background:#eef1f6;border-radius:9px;margin-top:6px;overflow:hidden}.cbar div{height:100%;background:var(--brand)}
+@media(max-width:640px){.strip{grid-template-columns:1fr}}
 .summary-text{margin-top:16px;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;border-radius:14px;padding:14px 16px;font-size:.92rem;line-height:1.55}
 .summary-text b{color:#064e3b}
 
@@ -197,7 +205,7 @@ body.locked .gate{display:flex}
 <body class="locked">
 <div class="gate" id="gate">
   <div class="gate-card">
-    <img src="icon-192.png" alt="CasaPagos" width="76" height="76" style="border-radius:20px;box-shadow:0 8px 24px rgba(11,18,32,.25);margin-bottom:10px">
+    <img src="icon-192.png?v=2" alt="CasaPagos" width="76" height="76" style="border-radius:20px;box-shadow:0 8px 24px rgba(11,18,32,.25);margin-bottom:10px">
     <div class="logo2">Casa<span>Pagos</span></div>
     <p id="gateMsg">Inicia sesión con tu cuenta de Google para ver y registrar tus pagos. Tus datos se guardan en tu Google Drive.</p>
     <button class="gbtn" onclick="gConnect()"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span id="gateBtnTxt">Iniciar sesión con Google</span></button>
@@ -207,7 +215,7 @@ body.locked .gate{display:flex}
 
 <header>
   <div class="hwrap">
-    <div class="logo" style="display:flex;align-items:center;gap:9px"><img src="favicon.svg" alt="" width="30" height="30"><span style="color:#fff">Casa<span>Pagos</span></span></div>
+    <div class="logo" style="display:flex;align-items:center;gap:9px"><img src="favicon.svg?v=2" alt="" width="30" height="30"><span style="color:#fff">Casa<span>Pagos</span></span></div>
     <button class="pill" id="syncPill" onclick="syncPillClick()"><span class="dot"></span><span class="txt" id="syncTxt">Sin conectar</span></button>
     <button class="btn-add" onclick="openPay()">＋ <span>Nuevo pago</span></button>
   </div>
@@ -240,6 +248,10 @@ body.locked .gate{display:flex}
     </div>
   </section>
 
+  <div class="strip">
+    <div class="sc" id="nextCard"></div>
+    <div class="sc" id="confCard" onclick="setFilter('unconf')" style="cursor:pointer"></div>
+  </div>
   <div class="summary-text" id="summaryText"></div>
 
   <div class="grid2">
@@ -273,6 +285,8 @@ body.locked .gate{display:flex}
       <button class="tool" id="toolConnect" onclick="gConnect()">🔐 <span>Iniciar sesión con Google<small>Guardar en Drive</small></span></button>
       <button class="tool" onclick="manualSync()">🔄 <span>Sincronizar ahora<small>Subir cambios a Drive</small></span></button>
       <button class="tool" onclick="estadoPDF()">📑 <span>Estado de cuenta (PDF)<small>Para que el vendedor lo firme</small></span></button>
+      <button class="tool" onclick="openHistory()">🕘 <span>Historial de cambios<small>Ver y restaurar borrados</small></span></button>
+      <button class="tool" onclick="confirmAll()">✅ <span>Confirmar pagos en grupo<small>Después de que el vendedor firme</small></span></button>
       <button class="tool" onclick="exportJSON()">⬇️ <span>Exportar respaldo .json<small>Copia completa</small></span></button>
       <button class="tool" onclick="exportCSV()">📊 <span>Exportar a Excel (.csv)<small>Con categorías</small></span></button>
       <button class="tool" onclick="document.getElementById('importInput').click()">⬆️ <span>Cargar respaldo<small>.json o app .html vieja</small></span></button>
@@ -325,6 +339,15 @@ body.locked .gate{display:flex}
   </div>
 </div>
 
+<!-- HISTORY MODAL -->
+<div class="mbg" id="histModal" onclick="if(event.target===this)closeM('histModal')">
+  <div class="modal">
+    <div class="mh"><h3>🕘 Historial de cambios</h3><button class="x" onclick="closeM('histModal')">✕</button></div>
+    <div class="sub" style="margin-bottom:12px">Cada pago añadido, editado, borrado o confirmado queda anotado aquí. Los pagos borrados se pueden restaurar.</div>
+    <div id="histList"></div>
+  </div>
+</div>
+
 <!-- RECEIPT MODAL -->
 <div class="mbg" id="rcModal" onclick="if(event.target===this)closeM('rcModal')">
   <div class="modal">
@@ -336,6 +359,7 @@ body.locked .gate{display:flex}
       <button class="btn em" onclick="shareEmail()">✉️ Email</button>
       <button class="btn s" onclick="editCurrent()">✏️ Editar</button>
     </div>
+    <button class="btn s" id="confirmBtn" style="width:100%;margin-top:8px" onclick="toggleConfirm()"></button>
     <button class="btn d" style="width:100%;margin-top:8px" onclick="deleteCurrent()">🗑 Borrar pago</button>
   </div>
 </div>
@@ -366,7 +390,7 @@ function catOf(p){
 }
 
 // ───────── ESTADO ─────────
-let property={}, payments=[], savedAt=null;
+let property={}, payments=[], savedAt=null, log=[];
 let filterCat='all', currentId=null, editingId=null, pickedCat='casa', uploading=false;
 
 const money=v=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(+v||0);
@@ -398,7 +422,8 @@ function cleanPayment(p,i){
     method:METHODS.includes(p.method)?p.method:'Otro',
     ...(CATS[p.category]?{category:p.category}:{}),
     evidence:safeDataUrl(p.evidence),evidenceName:p.evidenceName?String(p.evidenceName).slice(0,120):null,
-    evidenceLink:safeUrl(p.evidenceLink)||null};
+    evidenceLink:safeUrl(p.evidenceLink)||null,
+    ...(/^\d{4}-\d{2}-\d{2}$/.test(p.confirmed)?{confirmed:p.confirmed}:{})};
 }
 function cleanProperty(o){
   o=o&&typeof o==='object'?o:{};
@@ -409,16 +434,28 @@ function cleanProperty(o){
 function cleanData(d){
   const seen=new Set();
   const pays=(Array.isArray(d?.payments)?d.payments:[]).map(cleanPayment).filter(p=>!seen.has(p.id)&&seen.add(p.id));
-  return {property:cleanProperty(d?.property),payments:pays};
+  return {property:cleanProperty(d?.property),payments:pays,log:cleanLog(d?.log)};
 }
-function applyData(d,stamp){const c=cleanData(d);property=c.property;payments=c.payments;savedAt=stamp||savedAt;}
+const LOG_ACTIONS=['add','edit','delete','restore','confirm','unconfirm','prop','import'];
+function cleanLog(arr){
+  return (Array.isArray(arr)?arr:[]).filter(e=>e&&LOG_ACTIONS.includes(e.a)).slice(0,500).map((e,i)=>({
+    t:typeof e.t==='string'?e.t.slice(0,40):'',a:e.a,
+    id:e.id?String(e.id).replace(/[^A-Za-z0-9_-]/g,'').slice(0,40):null,num:parseInt(e.num)||null,
+    d:String(e.d??'').slice(0,400),by:String(e.by??'').slice(0,120),
+    ...(e.p&&typeof e.p==='object'?{p:cleanPayment(e.p,i)}:{})}));
+}
+function applyData(d,stamp){const c=cleanData(d);property=c.property;payments=c.payments;log=c.log;savedAt=stamp||savedAt;}
+function addLog(a,p,d,extra){
+  log.unshift({t:new Date().toISOString(),a,id:p?.id||null,num:p?.num||null,d:String(d||'').slice(0,400),by:g.user?.email||'',...(extra||{})});
+  if(log.length>500) log.length=500;
+}
 
 // ───────── GUARDADO LOCAL (caché siempre activa) ─────────
 function loadLocal(){
   try{
     const p=localStorage.getItem('cp_prop'), y=localStorage.getItem('cp_pays');
     if(y && JSON.parse(y).length){
-      applyData({property:JSON.parse(p||'{}'),payments:JSON.parse(y)},localStorage.getItem('cp_saved_at')||null); return;
+      applyData({property:JSON.parse(p||'{}'),payments:JSON.parse(y),log:JSON.parse(localStorage.getItem('cp_log')||'[]')},localStorage.getItem('cp_saved_at')||null); return;
     }
   }catch(e){}
   applyData(SEED,SEED.savedAt||null);
@@ -428,6 +465,7 @@ function cacheLocal(){
     localStorage.setItem('cp_prop',JSON.stringify(property));
     localStorage.setItem('cp_pays',JSON.stringify(payments));
     localStorage.setItem('cp_saved_at',savedAt||'');
+    localStorage.setItem('cp_log',JSON.stringify(log));
   }catch(e){}
 }
 function commit(){ // llamar después de cualquier cambio
@@ -435,7 +473,7 @@ function commit(){ // llamar después de cualquier cambio
   cacheLocal(); render();
   if(g.token&&g.fileId) scheduleSave(); else updateSyncUI();
 }
-const payload=()=>({property,payments,savedAt:savedAt||new Date().toISOString()});
+const payload=()=>({property,payments,log,savedAt:savedAt||new Date().toISOString()});
 
 // ───────── CÁLCULOS ─────────
 function stats(){
@@ -478,10 +516,41 @@ function render(){
   if(property.notes) txt+=`<br><span style="opacity:.8">📝 ${esc(property.notes)}</span>`;
   if(s.pending.length) txt+=`<br>⏳ Tienes ${s.pending.length} pago(s) pendiente(s) que no cuentan en el total.`;
   $('summaryText').innerHTML=txt;
+  renderStrip(s);
 
   renderDonut(s); renderBars(); renderChips(); renderList();
 }
 
+function nextPayment(){
+  const ds=payments.filter(p=>p.status!=='pending'&&catOf(p)==='casa').map(p=>pd(p.date)).sort((a,b)=>a-b);
+  if(ds.length<2) return null;
+  const iv=[]; for(let i=1;i<ds.length;i++){const d=Math.round((ds[i]-ds[i-1])/864e5); if(d>=5) iv.push(d);}
+  if(!iv.length) return null;
+  const r=iv.slice(-6).sort((a,b)=>a-b); const med=Math.round(r.length%2?r[(r.length-1)/2]:(r[r.length/2-1]+r[r.length/2])/2);
+  const last=ds[ds.length-1]; const next=new Date(last.getFullYear(),last.getMonth(),last.getDate()+med);
+  const t=new Date(); const today=new Date(t.getFullYear(),t.getMonth(),t.getDate());
+  return {next,med,days:Math.round((next-today)/864e5)};
+}
+function renderStrip(s){
+  const n=nextPayment(); const DIAS=['dom','lun','mar','mié','jue','vie','sáb'];
+  if(!n){$('nextCard').innerHTML=`<div class="ico" style="background:#f1f5f9">📅</div><div><div class="k">Próximo pago</div><div class="d">Registra al menos 2 pagos de casa para calcularlo.</div></div>`;}
+  else{
+    const ds=DIAS[n.next.getDay()]+' '+n.next.getDate()+' '+MES[n.next.getMonth()];
+    let col='#0f9d6e',bg='#e7f7f0',msg=`en ${n.days} días`;
+    if(n.days===0){col='#c2410c';bg='#fff7ed';msg='hoy';}
+    else if(n.days===1){col='#c2410c';bg='#fff7ed';msg='mañana';}
+    else if(n.days<0&&n.days>=-3){col='#c2410c';bg='#fff7ed';msg=`hace ${-n.days} día${n.days<-1?'s':''}`;}
+    else if(n.days<-3){col='#e11d48';bg='#ffeef2';msg=`atrasado ${-n.days} días`;}
+    else if(n.days<=3){col='#c2410c';bg='#fff7ed';}
+    $('nextCard').innerHTML=`<div class="ico" style="background:${bg}">${n.days<-3?'⚠️':'📅'}</div><div><div class="k">Próximo pago de casa</div>
+      <div class="v" style="color:${col}">${ds} · ${msg}</div><div class="d">Pagas cada ~${n.med} días</div></div>`;
+  }
+  const paid=s.paid.filter(p=>p.date<=todayISO()); const ok=paid.filter(p=>p.confirmed).length; const pct=paid.length?ok/paid.length*100:0;
+  $('confCard').innerHTML=`<div class="ico" style="background:${ok===paid.length&&ok?'#e7f7f0':'#fff7ed'}">${ok===paid.length&&ok?'✅':'📝'}</div><div style="flex:1">
+    <div class="k">Confirmados por ${esc(property.seller||'el vendedor')}</div>
+    <div class="v">${ok} de ${paid.length} pagos</div><div class="cbar"><div style="width:${pct}%"></div></div>
+    <div class="d">${ok===paid.length?'Todo confirmado':'Toca para ver los que faltan'}</div></div>`;
+}
 function renderDonut(s){
   const r=62,C=2*Math.PI*r; let off=0; let h=`<circle cx="80" cy="80" r="${r}" fill="none" stroke="#eef1f6" stroke-width="20"/>`;
   CAT_KEYS.forEach(k=>{
@@ -522,6 +591,7 @@ function renderBars(){
 function renderChips(){
   const s=stats();
   const opts=[['all','Todos ('+payments.length+')'],...CAT_KEYS.filter(k=>payments.some(p=>catOf(p)===k)).map(k=>[k,CATS[k].icon+' '+CATS[k].short])];
+  const unc=payments.filter(p=>p.status!=='pending'&&!p.confirmed).length; if(unc) opts.push(['unconf','📝 Sin confirmar ('+unc+')']);
   if(s.pending.length) opts.push(['pending','⏳ Pendientes']);
   $('chips').innerHTML=opts.map(([k,l])=>`<button class="chip ${filterCat===k?'active':''}" onclick="setFilter('${k}')">${l}</button>`).join('');
 }
@@ -531,6 +601,7 @@ function renderList(){
   const q=($('search').value||'').toLowerCase().trim();
   let list=[...payments].sort((a,b)=>b.date.localeCompare(a.date)||(b.num||0)-(a.num||0));
   if(filterCat==='pending') list=list.filter(p=>p.status==='pending');
+  else if(filterCat==='unconf') list=list.filter(p=>p.status!=='pending'&&!p.confirmed);
   else if(filterCat!=='all') list=list.filter(p=>catOf(p)===filterCat);
   if(q) list=list.filter(p=>[p.note,p.method,String(p.amount),money(p.amount),fdate(p.date),CATS[catOf(p)].label,'#'+p.num].join(' ').toLowerCase().includes(q));
   if(!list.length){$('list').innerHTML='<div class="empty">No hay pagos que mostrar.</div>';return;}
@@ -546,7 +617,7 @@ function itemHTML(p){
   return `<div class="it" onclick="openReceipt('${esc(p.id)}')">
     <div class="ic" style="background:${c.bg}">${c.icon}</div>
     <div class="mid"><div class="t">${esc(p.note||c.label)}</div>
-      <div class="m">${fdate(p.date)} · ${esc(p.method||'')} · #${String(+p.num||0).padStart(4,'0')}${p.evidenceLink?' · 📎':''}</div></div>
+      <div class="m">${fdate(p.date)} · ${esc(p.method||'')} · #${String(+p.num||0).padStart(4,'0')}${p.evidenceLink?' · 📎':''}${p.confirmed?' · <span style="color:var(--brand);font-weight:700">✓ Confirmado</span>':''}</div></div>
     <div><div class="amt num">${money(p.amount)}</div>
       ${p.status==='pending'?'<span class="tag" style="background:#fff7ed;color:#c2410c">Pendiente</span>':`<span class="tag" style="background:${c.bg};color:${c.color}">${c.short}</span>`}</div>
   </div>`;
@@ -597,24 +668,41 @@ function savePay(){
   const link=$('fLink').value.trim(); if(link&&!safeUrl(link)) return toast('El link debe empezar con https://');
   const data={amount,date,method:$('fMethod').value,status:$('fStatus').value,note:$('fNote').value.trim().slice(0,300),category:pickedCat,evidenceLink:safeUrl(link)||null};
   if(f.dataset.name) data.evidenceName=f.dataset.name;
+  if(!editingId){
+    const dup=payments.find(p=>p.date===date&&Math.abs((+p.amount||0)-amount)<0.005);
+    if(dup&&!confirm(`Ya hay un pago de ${money(amount)} el ${fdate(date)} (#${dup.num}). ¿Guardarlo de todas formas?`)) return;
+  }
   if(editingId){
-    const p=payments.find(x=>x.id===editingId); Object.assign(p,data);
+    const p=payments.find(x=>x.id===editingId); const before={...p}; Object.assign(p,data);
+    const ch=diffPay(before,p);
+    if(p.confirmed&&(before.amount!==p.amount||before.date!==p.date||before.status!==p.status)){delete p.confirmed;ch.push('se quitó la confirmación del vendedor');}
+    if(ch.length) addLog('edit',p,ch.join(' · '));
   }else{
     const num=Math.max(0,...payments.map(p=>p.num||0))+1;
-    payments.push({id:String(Date.now()),num,created:new Date().toISOString(),evidence:null,evidenceName:data.evidenceName||null,...data});
+    const np={id:String(Date.now()),num,created:new Date().toISOString(),evidence:null,evidenceName:data.evidenceName||null,...data};
+    payments.push(np); addLog('add',np,`${money(np.amount)} · ${fdate(np.date)} · ${CATS[np.category]?.short||''}`);
   }
   delete f.dataset.name;
   closeM('payModal'); commit(); toast(editingId?'✓ Pago actualizado':'✓ Pago guardado');
 }
 
+function diffPay(a,b){
+  const F=[['amount','Monto',money],['date','Fecha',fdate],['method','Método',x=>x],['status','Estado',x=>x==='pending'?'Pendiente':'Pagado'],
+    ['note','Nota',x=>x||'(vacía)'],['category','Tipo',x=>CATS[x]?.short||'-'],['evidenceLink','Evidencia',x=>x?'link':'(sin link)']];
+  return F.filter(([k])=>(k==='category'?catOf(a):a[k]??'')!==(b[k]??'')).map(([k,l,fm])=>`${l}: ${fm(k==='category'?catOf(a):a[k])} → ${fm(b[k])}`);
+}
 function openProp(){
   $('pName').value=property.name||''; $('pPrice').value=property.price||''; $('pMonthly').value=property.monthly||'';
   $('pSeller').value=property.seller||''; $('pBuyer').value=property.buyer||''; $('pEmail').value=property.sellerEmail||''; $('pNotes').value=property.notes||'';
   openM('propModal');
 }
 function saveProp(){
+  const before={...property};
   property={...property,name:$('pName').value.trim(),price:parseFloat($('pPrice').value)||0,monthly:parseFloat($('pMonthly').value)||0,
     seller:$('pSeller').value.trim(),buyer:$('pBuyer').value.trim(),sellerEmail:$('pEmail').value.trim(),notes:$('pNotes').value.trim()};
+  const L={name:'Nombre',price:'Precio',monthly:'Cuota',seller:'Vendedor',buyer:'Comprador',sellerEmail:'Email',notes:'Notas'};
+  const ch=Object.keys(L).filter(k=>(before[k]??'')!==(property[k]??'')).map(k=>`${L[k]}: ${k==='price'||k==='monthly'?money(before[k]):(before[k]||'(vacío)')} → ${k==='price'||k==='monthly'?money(property[k]):(property[k]||'(vacío)')}`);
+  if(ch.length) addLog('prop',null,ch.join(' · '));
   closeM('propModal'); commit(); toast('✓ Propiedad guardada');
 }
 
@@ -636,17 +724,57 @@ function openReceipt(id){
       <div class="rr"><span>Propiedad</span><span>${esc(property.name||'')}</span></div>
       <div class="rr"><span>Pagado por</span><span>${esc(property.buyer||'')}</span></div>
       <div class="rr"><span>Recibido por</span><span>${esc(property.seller||'')}</span></div>
+      ${p.status!=='pending'?`<div class="rr"><span>Confirmado por vendedor</span><span>${p.confirmed?'<span style="color:var(--brand)">✓ '+fdate(p.confirmed)+'</span>':'<span style="color:#c2410c">Todavía no</span>'}</span></div>`:''}
       ${p.status!=='pending'?`<div class="rr"><span>Balance después de este pago</span><span>${money(balanceAfter(p))}</span></div>`:''}
     </div></div>
     ${!p.evidenceLink&&p.evidence?`<a class="ev-link" href="${esc(safeDataUrl(p.evidence)||'#')}" download="${esc(p.evidenceName||'evidencia')}">📎 Abrir evidencia guardada</a>`:''}
     ${p.evidenceLink?`<a class="ev-link" href="${esc(safeUrl(p.evidenceLink))}" target="_blank" rel="noopener noreferrer">🔗 Ver evidencia${p.evidenceName?' · '+esc(p.evidenceName):''}</a>`:''}`;
+  const cb=$('confirmBtn'); cb.style.display=p.status==='pending'?'none':'';
+  cb.textContent=p.confirmed?'↩️ Quitar confirmación':`✅ Marcar confirmado por ${property.seller||'el vendedor'}`;
+  cb.className='btn '+(p.confirmed?'s':'p');
   openM('rcModal');
+}
+function toggleConfirm(){
+  const p=payments.find(x=>x.id===currentId); if(!p) return;
+  if(p.confirmed){ if(!confirm('¿Quitar la confirmación de este pago?')) return; delete p.confirmed; addLog('unconfirm',p,`${money(p.amount)} · ${fdate(p.date)}`); }
+  else { p.confirmed=todayISO(); addLog('confirm',p,`${money(p.amount)} · ${fdate(p.date)}`); }
+  commit(); openReceipt(p.id); toast(p.confirmed?'✓ Marcado como confirmado':'Confirmación quitada');
+}
+function confirmAll(){
+  const list=payments.filter(p=>p.status!=='pending'&&!p.confirmed&&p.date<=todayISO());
+  if(!list.length) return toast('Todos los pagos ya están confirmados');
+  const sum=list.reduce((a,p)=>a+(+p.amount||0),0);
+  if(!confirm(`¿Marcar ${list.length} pago(s) por ${money(sum)} como confirmados por ${property.seller||'el vendedor'}?\n\nHazlo solo si él ya los confirmó (por ejemplo, firmó el estado de cuenta).`)) return;
+  const d=todayISO(); list.forEach(p=>p.confirmed=d);
+  addLog('confirm',null,`Confirmación en grupo: ${list.length} pagos por ${money(sum)} (#${list.map(p=>p.num).sort((a,b)=>a-b).join(', #')})`);
+  commit(); toast(`✓ ${list.length} pagos confirmados`);
+}
+const LOG_META={add:['➕','Pago añadido'],edit:['✏️','Pago editado'],delete:['🗑','Pago borrado'],restore:['♻️','Pago restaurado'],
+  confirm:['✅','Confirmado por vendedor'],unconfirm:['↩️','Confirmación quitada'],prop:['🏠','Datos de la propiedad'],import:['⬆️','Respaldo cargado']};
+function openHistory(){
+  $('histList').innerHTML=log.length?log.map((e,i)=>{
+    const [ic,lb]=LOG_META[e.a]; const d=new Date(e.t); const when=isNaN(d)?'':d.toLocaleString('es-PR',{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'});
+    const canRestore=e.a==='delete'&&e.p&&!payments.some(p=>p.id===e.p.id);
+    return `<div style="display:flex;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)">
+      <div style="font-size:1.1rem">${ic}</div>
+      <div style="flex:1;min-width:0"><div style="font-weight:700;font-size:.88rem">${lb}${e.num?' · #'+String(e.num).padStart(4,'0'):''}</div>
+        <div style="font-size:.8rem;color:var(--ink2);margin-top:2px;word-wrap:break-word">${esc(e.d)}</div>
+        <div style="font-size:.7rem;color:var(--ink3);margin-top:3px">${esc(when)}${e.by?' · '+esc(e.by):''}</div></div>
+      ${canRestore?`<button class="btn s" style="flex:0 0 auto;padding:8px 12px;font-size:.78rem" onclick="restoreDeleted(${i})">Restaurar</button>`:''}
+    </div>`;}).join(''):'<div class="empty">Todavía no hay cambios anotados.<br><small>Desde ahora, cada cambio queda guardado aquí.</small></div>';
+  openM('histModal');
+}
+function restoreDeleted(i){
+  const e=log[i]; if(!e||!e.p||payments.some(p=>p.id===e.p.id)) return;
+  const p=cleanPayment(e.p,0); payments.push(p);
+  addLog('restore',p,`${money(p.amount)} · ${fdate(p.date)}`); commit(); openHistory(); toast('✓ Pago restaurado');
 }
 function editCurrent(){closeM('rcModal');openPay(currentId);}
 function deleteCurrent(){
   const p=payments.find(x=>x.id===currentId); if(!p) return;
   if(!confirm(`¿Borrar el pago #${p.num} de ${money(p.amount)} (${fdate(p.date)})?`)) return;
-  payments=payments.filter(x=>x.id!==currentId); closeM('rcModal'); commit(); toast('Pago borrado');
+  addLog('delete',p,`${money(p.amount)} · ${fdate(p.date)} · ${p.note||CATS[catOf(p)].short}`,{p:{...p}});
+  payments=payments.filter(x=>x.id!==currentId); closeM('rcModal'); commit(); toast('Pago borrado · se puede restaurar desde el Historial');
 }
 function receiptText(p){
   const c=CATS[catOf(p)];
@@ -709,6 +837,7 @@ function estadoPDF(){
     y+=6;});
   doc.setDrawColor(200);doc.line(M,y-2,M+150,y-2);doc.setFont('helvetica','bold');doc.setTextColor(20);T('Total acreditado al precio',M+6,y+3);T(money(s.total),M+130,y+3,{align:'right'});doc.setFont('helvetica','normal');
   y+=10;
+  {const pp=s.paid.filter(p=>p.date<=todayISO());const ok=pp.filter(p=>p.confirmed).length;doc.setFontSize(9);doc.setTextColor(60);T(`Pagos ya confirmados por el vendedor: ${ok} de ${pp.length}`,M,y);y+=6;}
   if(property.notes){doc.setFontSize(8.5);doc.setTextColor(100);const l=doc.splitTextToSize('Nota del acuerdo: '+property.notes,W-2*M);T(l,M,y);y+=l.length*4+3;}
   // Tabla
   const cols=[['#',12],['Fecha',24],['Tipo',27],['Concepto',53],['Método',24],['Monto',21],['Balance',26.9]];
@@ -771,7 +900,7 @@ function importFile(inp){
       }
       if(!Array.isArray(d.payments)) throw new Error('Formato no válido');
       if(!confirm(`Cargar ${d.payments.length} pagos de "${f.name}"? Esto reemplaza los datos actuales.`)) return;
-      applyData(d); commit(); toast('✓ Respaldo cargado');
+      const prevLog=log; applyData(d); if(!Array.isArray(d.log)) log=prevLog; addLog('import',null,`Se cargó "${f.name}" con ${payments.length} pagos`); commit(); toast('✓ Respaldo cargado');
     }catch(e){toast('Error: '+e.message);}
     inp.value='';
   };
@@ -867,7 +996,7 @@ function startPoll(){
 function authExpired(){g.token=null;clearInterval(g.pollT);setState('expired');lock('Tu sesión de Google venció. Tus cambios están guardados en este equipo; vuelve a entrar para subirlos a Drive.','Volver a entrar');}
 function lock(msg,btn){document.body.classList.add('locked');document.querySelectorAll('.mbg.open').forEach(m=>m.classList.remove('open'));if(msg)$('gateMsg').textContent=msg;if(btn)$('gateBtnTxt').textContent=btn;}
 function unlock(){document.body.classList.remove('locked');}
-function clearLocal(){['cp_prop','cp_pays','cp_saved_at','cp_owner','cp_local_backup'].forEach(k=>{try{localStorage.removeItem(k);}catch{}});}
+function clearLocal(){['cp_prop','cp_pays','cp_saved_at','cp_owner','cp_local_backup','cp_log'].forEach(k=>{try{localStorage.removeItem(k);}catch{}});}
 async function manualSync(){
   if(!g.token) return gConnect();
   await driveSave(); if(g.state==='ok') toast('✓ Sincronizado con Drive');
