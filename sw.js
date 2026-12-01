@@ -1,4 +1,4 @@
-const CACHE = 'casapagos-v4';
+const CACHE = 'casapagos-v5';
 
 const APP_SHELL = [
   '/cpagos/',

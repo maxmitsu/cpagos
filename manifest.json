@@ -5,8 +5,8 @@
   "start_url": "/cpagos/",
   "scope": "/cpagos/",
   "display": "standalone",
-  "background_color": "#f5f0e8",
-  "theme_color": "#1a1612",
+  "background_color": "#f3f5f9",
+  "theme_color": "#0b1220",
   "orientation": "portrait-primary",
   "icons": [
     {
